@@ -16,6 +16,8 @@ import { Modal, Collapsible } from "@qwik-ui/headless";
 import { LocaleContext, t } from "../../i18n";
 import { colorName } from "../apparel/products";
 import { LoginTypeContext, useSubmitOrder } from "../layout";
+import { AllowancePanel } from "../../components/allowance-panel/allowance-panel";
+import { isPortal, currentSeason, remainingAllowance } from "../../lib/portals";
 
 // Provincial tax rates — mirrors the layout's table so the checkout total can
 // update live as soon as a province is picked (the server re-derives it too).
@@ -144,9 +146,22 @@ export default component$(() => {
   // The cart and checkout are one page: the order summary is the cart (change
   // quantity / remove). Writes the same localStorage cart the layout reads, then
   // tells it to reload. Going below 1 removes the line.
+  const cartCapMsg = useSignal("");
   const updateQty = $((index: number, delta: number) => {
     const it = cart.items[index];
     if (!it) return;
+    // The portal's quantity cap applies here too (as in the old cart drawer): a
+    // group (e.g. "5 shirts") can't be pushed past its allowance from the cart.
+    if (delta > 0 && it.sku && isPortal(loginType.value)) {
+      const rm = remainingAllowance(loginType.value, currentSeason(), it.sku, cart.items);
+      if (rm.group && rm.remaining <= 0) {
+        const msg = `Allowance reached: ${rm.cap} ${rm.group.label} per order. Anything more needs office approval.`;
+        cartCapMsg.value = msg;
+        setTimeout(() => { if (cartCapMsg.value === msg) cartCapMsg.value = ""; }, 4000);
+        return;
+      }
+    }
+    cartCapMsg.value = "";
     const floor = 1;
     const q = it.quantity + delta;
     const next = q < floor ? cart.items.filter((_, j) => j !== index) : cart.items.map((x, j) => (j === index ? { ...x, quantity: q } : x));
@@ -427,6 +442,14 @@ export default component$(() => {
                   </div>
                 </Collapsible.Content>
               </Collapsible.Root>
+              {cartCapMsg.value && (
+                <p class="cart-drawer__cap-note checkout-cap-note" role="status">{cartCapMsg.value}</p>
+              )}
+              {/* "What you can order" — the role's allowance this season, with how
+                  much of each cap the cart has used. */}
+              <div class="cart-drawer__allowance checkout-allowance">
+                <AllowancePanel portal={loginType.value} items={cart.items} />
+              </div>
               <div class="checkout-modal__form">
                 <h3 class="checkout-modal__form-title">{t("cart.orderdetails", locale.value)}</h3>
                 <div class="checkout-modal__row">

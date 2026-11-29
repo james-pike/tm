@@ -18644,3 +18644,26 @@ html body:not(#cm) .cart-table thead tr { background: #f2f2f2 !important; }
 @media (max-width: 999px) {
   .checkout-page--step-details .cart-drawer__checkout-title::after { display: inline !important; }
 }
+
+/* Cart page: the "what you can order" allowance legend (and the cap note).
+   Desktop: left column, under the order summary. Phones + tablets: on the cart
+   step, below the cart (not on the checkout step). */
+.checkout-page .checkout-allowance { margin-top: 18px; }
+.checkout-page .checkout-allowance .allowance { max-width: 100%; margin: 0; }
+.checkout-page .checkout-cap-note { margin: 10px 0 0; }
+@media (min-width: 1000px) {
+  /* Left column: the summary (row 2) with the legend right under it (row 3,
+     beside Payment), inset to the summary's own padding. */
+  .checkout-page .cart-drawer__details-step > .cart-drawer__summary { grid-row: 2 !important; }
+  .checkout-page .cart-drawer__details-step > .checkout-allowance,
+  .checkout-page .cart-drawer__details-step > .checkout-cap-note {
+    grid-column: 1; grid-row: 3; align-self: start; box-sizing: border-box;
+    margin-left: 20.7px; margin-right: 34px; width: auto;
+  }
+  .checkout-page .cart-drawer__details-step > .checkout-allowance { margin-top: 0; }
+  .checkout-page .cart-drawer__details-step > .checkout-cap-note + .checkout-allowance { margin-top: 44px; }
+}
+@media (max-width: 999px) {
+  .checkout-page.checkout-page--step-details .checkout-allowance,
+  .checkout-page.checkout-page--step-details .checkout-cap-note { display: none !important; }
+}

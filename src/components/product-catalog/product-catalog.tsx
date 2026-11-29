@@ -133,8 +133,8 @@ const CARD_TITLE_LONG: Record<string, string> = {
   "TM-1": "Everyday Cotton T-Shirt",                  // ATC1000
   "TM-6": "Everyday Cotton T-Shirt",                  // ATC1000L
   "TM-2": "Everyday Cotton LS T-Shirt",               // ATC1015
-  "TM-4": "Pro Team Performance SS Tee",             // ATC S350 (performance polyester)
-  "TM-5": "Pro Team Performance SS Tee",             // ATC L350
+  "TM-4": "Pro Team Performance Tee",             // ATC S350 (performance polyester)
+  "TM-5": "Pro Team Performance Tee",             // ATC L350
   "TM-9": "Structured Mesh Back Cap",                 // Flexfit i8502 (as CM / SG)
   "TM-10": "Knit Cuffed Flip Toque",                  // Cap America DK24 (as MN2)
   "TM-12": "Stirling SS Woven Twill Shirt",           // Trimark 17745
@@ -342,7 +342,9 @@ export const ProductCard = component$<{ item: Product; sku: string; index: numbe
       el.classList.remove("product-card__name--long");
       if (el.querySelector(".product-card__name-long")) {
         el.classList.add("product-card__name--long");
-        if (el.scrollWidth > el.clientWidth + 0.5) el.classList.remove("product-card__name--long");
+        // Use the fuller title when it fits at 85%+ of full size (it's then
+        // shrunk a little below, like any long title); otherwise the short one.
+        if (el.scrollWidth > el.clientWidth + 0.5 && el.clientWidth / el.scrollWidth < 0.85) el.classList.remove("product-card__name--long");
       }
       // Gift portal: a title that doesn't fit at the normal width gets a slightly
       // wider row (into the card's side padding, evenly) before shrinking.
