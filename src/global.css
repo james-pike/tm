@@ -18639,3 +18639,7 @@ html body:not(#cm) .cart-drawer__back-btn { background: #f2f2f2 !important; }
   .checkout-page.checkout-page--step-details .checkout-allowance,
   .checkout-page.checkout-page--step-details .checkout-cap-note { display: none !important; }
 }
+/* Product cards: the brand chip is the same colour as the card's info area
+   (Tamarack's pale green), so it reads as part of the card, as on the other
+   sites — it had MN2's grey. */
+html:has(.site-header) .product-card .product-card__brand { background: rgb(222, 228, 224) !important; }
