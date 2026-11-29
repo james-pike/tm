@@ -318,11 +318,24 @@ export const ProductCard = component$<{ item: Product; sku: string; index: numbe
         el.style.fontSize = ""; el.style.letterSpacing = ""; el.style.whiteSpace = ""; el.style.overflow = "";
         const textEl = (el.querySelector(".product-card__name-text") as HTMLElement) || el;
         const base = parseFloat(getComputedStyle(el).fontSize);
-        const min = base * (window.innerWidth <= 400 ? 1 : window.innerWidth <= 600 ? 0.82 : 0.88);
-        let px = base; let guard = 0;
-        while (textEl.scrollHeight > textEl.clientHeight + 1 && px > min && guard++ < 60) {
-          px -= 0.25;
-          el.style.fontSize = `${px}px`;
+        const min = base * (window.innerWidth <= 400 ? 0.88 : window.innerWidth <= 600 ? 0.82 : 0.88); // shrinks only a title that would be cut off
+        // Shrink (down to `min`) until the title fits its two lines; true if it fits.
+        const fitTwo = () => {
+          el.style.fontSize = "";
+          let px = base; let guard = 0;
+          while (textEl.scrollHeight > textEl.clientHeight + 1 && px > min && guard++ < 60) {
+            px -= 0.25;
+            el.style.fontSize = `${px}px`;
+          }
+          return textEl.scrollHeight <= textEl.clientHeight + 1;
+        };
+        // The fuller title (e.g. "Ultra Cotton SS T-Shirt") when it fits the two
+        // lines without being cut off; otherwise the shorter card title.
+        if (el.querySelector(".product-card__name-long")) {
+          el.classList.add("product-card__name--long");
+          if (!fitTwo()) { el.classList.remove("product-card__name--long"); fitTwo(); }
+        } else {
+          fitTwo();
         }
         // How many lines the title runs to: a one-line title gets a one-line
         // price spacer (CSS), so no empty second line sits above the swatches.
