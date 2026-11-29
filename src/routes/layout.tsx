@@ -588,7 +588,7 @@ export const useSubmitOrder = routeAction$(
     // employee (and the staff BCC) get the confirmation only once it's
     // approved — see useApproveOrder in routes/(shop)/layout.tsx.
     if (apiKey && !skipEmail && status !== "awaiting_authorization") {
-      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses }, buildEmailData());
+      await sendConfirmationEmail({ apiKey, from: fromAddress, staffAddresses: selfTest ? [] : staffAddresses }, buildEmailData());
     } else if (skipEmail) {
       console.warn(`[TEST PO] Order ${orderNumber} saved — skipping all emails (PO "${employee.po}").`);
     } else if (!apiKey) {
