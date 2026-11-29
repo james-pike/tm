@@ -18233,12 +18233,6 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
 @media (max-width: 600px) {
   .checkout-modal__form { margin: 0 var(--wt-box-my) var(--wt-box-my); border-radius: 0; background: var(--cm-panel); }
 }
-.home-catalog__header,
-.home-catalog__tabs,
-.pdp-breadcrumb,
-.nav-drawer__header,
-.cart-table thead,
-.cart-table thead tr,
 .cart-drawer__back-btn {
   background: var(--cm-bar-bg) !important;  /* shorthand also clears the iron texture */
   box-shadow: none !important;              /* no white seam line under the header */
@@ -18264,29 +18258,7 @@ html body .product-card:not(:has(.product-card__price)) .product-card__price-gro
   box-shadow: none;
   transform: translateY(1px);
 }
-@media (min-width: 601px) and (max-width: 999px) {
-  body:has(.checkout-page) .site-header .logout-btn,
-  body:has(.privacy-page) .site-header .logout-btn {
-    background: rgba(0, 0, 0, 0.05) !important;
-  }
-}
-@media (min-width: 601px) and (max-width: 999px) {
-  body:has(.checkout-page) .site-header .logout-btn:hover,
-  body:has(.privacy-page) .site-header .logout-btn:hover {
-    background: rgba(0, 0, 0, 0.09) !important;
-  }
-}
-html body:not(#cm) .home-catalog__tabs,
-html body:not(#cm) .home-catalog__header,
-html body:not(#cm) .pdp-breadcrumb,
-html body:not(#cm) .pdp-sidebar,
-html body:not(#cm) .nav-drawer,
-html body:not(#cm) .nav-drawer__header,
-html body:not(#cm) .nav-drawer__links,
-html body:not(#cm) .nav-drawer__link,
-html body:not(#cm) .cart-drawer__back-btn,
-html body:not(#cm) .cart-table thead,
-html body:not(#cm) .cart-table thead tr { background: #f2f2f2 !important; }
+html body:not(#cm) .cart-drawer__back-btn { background: #f2f2f2 !important; }
 .order-confirm__badge { overflow: visible; }
 .order-confirm__brandmark { width: 74%; }
 .order-confirm__check {
