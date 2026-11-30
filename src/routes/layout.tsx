@@ -1483,7 +1483,7 @@ export default component$(() => {
                      poster="/login-hero-poster.jpg">
                 <source src="/login-hero.mp4" type="video/mp4" />
               </video>
-              {/* Play / pause, bottom-right — same as the Black & McDonald gate. */}
+              {/* Play / pause, bottom-right — same as the a sister site gate. */}
               <button type="button" class={`login-modal__video-toggle ${loginVideoPaused.value ? "is-paused" : ""}`}
                       aria-label={loginVideoPaused.value ? "Play video" : "Pause video"}>
                 {loginVideoPaused.value ? (

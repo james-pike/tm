@@ -16506,7 +16506,7 @@ html body .login-modal .login-modal__submit { margin-top: 16px !important; }
   html body .login-modal .login-portals { margin-top: -3px !important; }
 }
 
-/* Login video play / pause button — same as the Black & McDonald gate:
+/* Login video play / pause button — same as the a sister site gate:
    bottom-right, square, frosted dark. */
 html body .login-modal__carousel--video { cursor: pointer; pointer-events: auto !important; }
 html body .login-modal__video-toggle {
