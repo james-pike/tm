@@ -208,7 +208,7 @@ export function buildApprovalRequestHtml(o: OrderEmailData, approveUrl: string):
   // the yellow box and the green button both show in Outlook.
   const banner = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;margin:12px auto 0;font-family:sans-serif">
     <tr><td bgcolor="#fdecc8" style="background-color:#fdecc8;padding:14px 18px;border-radius:8px;color:#8a5a00;font-size:14px">
-      <strong>Approval needed.</strong> This order is on hold until you approve it.
+      <strong>Approval Request.</strong> This order is on hold until you approve it.
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:8px"><tr>
         <td bgcolor="#12463a" style="background-color:#12463a;border-radius:6px">
           <a href="${esc(approveUrl)}" style="display:inline-block;padding:9px 16px;border:1px solid #12463a;border-radius:6px;color:#ffffff;text-decoration:none;font-weight:700;font-family:sans-serif;font-size:14px">Review &amp; approve</a>
