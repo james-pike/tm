@@ -187,6 +187,22 @@ export default component$(() => {
 
   const submitOrder = $(async () => {
     if (submitting.value) return;
+    // TEST-SELF typed in the PO or Email box: fill every empty field with working
+    // test data, send the confirmation to the tester, and mark the order TEST-SELF
+    // (the server then leaves staff off the email) — a test order in one step.
+    if ([empPO.value, empEmail.value].some((v) => v.trim().toUpperCase() === "TEST-SELF")) {
+      if (!empFirstName.value.trim()) empFirstName.value = "Test";
+      if (!empLastName.value.trim()) empLastName.value = "Self";
+      if (!empEmail.value.trim() || empEmail.value.trim().toUpperCase() === "TEST-SELF") empEmail.value = "jamesandrewpike@gmail.com";
+      if (!empPhone.value.trim()) empPhone.value = "613-555-0100";
+      if (!empAddress1.value.trim()) empAddress1.value = "123 Test Street";
+      if (!empCity.value.trim()) empCity.value = "Ottawa";
+      if (!empProvince.value) empProvince.value = "ON";
+      if (!empPostal.value.trim()) empPostal.value = "K1A 0B1";
+      empPO.value = "TEST-SELF";
+      // Let the derived "all fields valid" check catch up with the filled values.
+      for (let i = 0; i < 20 && !canPlaceOrder.value; i++) await new Promise((r) => setTimeout(r, 25));
+    }
     formTouched.value = true;
     if (!canPlaceOrder.value) {
       formError.value = t("cart.error.required", locale.value);
@@ -466,7 +482,7 @@ export default component$(() => {
                 <div class="checkout-modal__row">
                 <div class={`checkout-modal__field ${formTouched.value && emailBad.value ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.email", locale.value)}</label>
-                  <input type="email" value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; }} />
+                  <input type="email" onKeyDown$={(e, el) => { if (e.key === "Enter" && el.value.trim().toUpperCase() === "TEST-SELF") submitOrder(); }} value={empEmail.value} onInput$={(_, el) => { empEmail.value = el.value; formError.value = ""; }} />
                 </div>
                 <div class={`checkout-modal__field ${formTouched.value && phoneBad.value ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.phone", locale.value)}</label>
@@ -489,7 +505,7 @@ export default component$(() => {
                     or credit-card options. */}
                 <div class={`checkout-modal__field ${formTouched.value && !empPO.value.trim() ? "checkout-modal__field--error" : ""}`}>
                   <label>{t("cart.po", locale.value)}</label>
-                  <input type="text" value={empPO.value} onInput$={(_, el) => (empPO.value = el.value)} />
+                  <input type="text" onKeyDown$={(e, el) => { if (e.key === "Enter" && el.value.trim().toUpperCase() === "TEST-SELF") submitOrder(); }} value={empPO.value} onInput$={(_, el) => (empPO.value = el.value)} />
                 </div>
               </div>
             </div>
