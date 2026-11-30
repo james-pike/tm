@@ -358,7 +358,7 @@ export default component$(() => {
       <div class="drawer cart-drawer">
         <div class="cart-drawer__site-header">
           <Link href="/" class="site-header__logo">
-            <img src="/logo.png" alt="Tamarack" class="site-header__logo-img" width="200" height="200" loading="eager" decoding="sync" />
+            <img src="/tamarack-logo-white.png" alt="Tamarack" class="site-header__logo-img" width="200" height="200" loading="eager" decoding="sync" />
           </Link>
           <nav class="site-header__nav">
             <button class="cart-btn" onClick$={() => nav("/")}>
