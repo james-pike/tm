@@ -18643,3 +18643,7 @@ html body:not(#cm) .cart-drawer__back-btn { background: #f2f2f2 !important; }
    (Tamarack's pale green), so it reads as part of the card, as on the other
    sites — it had MN2's grey. */
 html:has(.site-header) .product-card .product-card__brand { background: rgb(222, 228, 224) !important; }
+
+/* Order success window: the check pops in (its animation was missing, so the
+   check stayed invisible in the badge). */
+@keyframes oc-check-pop { to { opacity: 1; transform: scale(1); } }
