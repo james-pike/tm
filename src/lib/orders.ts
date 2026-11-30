@@ -242,7 +242,7 @@ export async function sendApprovalRequestEmail(
       // The employee's address rides on Resend as the reply-to (we don't store
       // it). On approval we read it back from Resend to send their confirmation.
       ...(employeeEmail ? { replyTo: employeeEmail } : {}),
-      subject: `Approval needed${o.orderNumber ? ` — Order ${o.orderNumber}` : ""} — ${o.employee.name}`,
+      subject: `Approval Request${o.orderNumber ? ` — Order ${o.orderNumber}` : ""} — ${o.employee.name}`,
       html: buildApprovalRequestHtml(o, approveUrl),
     });
     if (error) console.error("Approval-request email rejected by Resend:", error);
