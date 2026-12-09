@@ -17633,7 +17633,7 @@ html body .login-modal__video-toggle:hover { background: rgba(0, 0, 0, 0.55); }
     .product-card__colors .product-card__color-name:not(.product-card__color-name--overlay) { display: none; } } }
 @media (max-width: 1024px) {
   @media (max-width: 600px) {
-    .product-card__color-size-row .product-card__sizes { font-size: clamp(0.66rem, 3vw, 0.8rem); } } }
+    .product-card__color-size-row .product-card__sizes { font-size: clamp(0.63rem, 2.85vw, 0.76rem); } } }
 @media (max-width: 1024px) {
   @media (max-width: 600px) {
     .product-card__colors .product-card__color-dot { width: clamp(14px, 4.4vw, 18px); height: clamp(14px, 4.4vw, 18px); } } }
@@ -17998,7 +17998,7 @@ html body .login-modal__video-toggle:hover { background: rgba(0, 0, 0, 0.55); }
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__color-more { font-size: 0.88rem; } }
 @media (min-width: 1025px) {
-  html:has(.site-header) .product-card .product-card__name { font-size: 1.02rem; } }
+  html:has(.site-header) .product-card .product-card__name { font-size: 0.97rem; } }
 .product-card__price-bottom { display: none; }
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__name-row { column-gap: 3px; } }
@@ -18007,7 +18007,7 @@ html body .login-modal__video-toggle:hover { background: rgba(0, 0, 0, 0.55); }
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__sizes,
   html:has(.site-header) .product-card .product-card__sizes-line,
-  html:has(.site-header) .product-card .product-card__gender { font-size: 0.92rem; letter-spacing: -0.25px; } }
+  html:has(.site-header) .product-card .product-card__gender { font-size: 0.86rem; letter-spacing: -0.25px; } }
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; } }
 @media (min-width: 1025px) {
@@ -18048,14 +18048,14 @@ html:has(.site-header) .product-card .product-card__info { padding-top: 3px; }
 .product-card__color-size-row.product-card__color-size-row--wrap { flex-wrap: wrap !important; row-gap: 2px; }
 .product-card__color-size-row.product-card__color-size-row--wrap > .product-card__colors { flex: 0 0 100% !important; }
 @media (max-width: 400px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.81rem; } }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.78rem; } }
 .product-card__qz-short { display: none; }
 @media (max-width: 600px) {
   .product-card__qz-full { display: none; } }
 @media (max-width: 600px) {
   .product-card__qz-short { display: inline; } }
 @media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.94rem; } }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.9rem; } }
 @media (max-width: 400px) {
   html:has(.site-header) body .product-card .product-card__price { font-size: 0.81rem; } }
 @media (max-width: 400px) {
@@ -18092,7 +18092,7 @@ html:has(.site-header) .product-card .product-card__info { padding-top: 3px; }
 @media (max-width: 400px) {
   html body .product-card .product-card__info { row-gap: 2.5px !important; } }
 @media (min-width: 601px) and (max-width: 999px) {
-  html:has(.site-header) body .product-card .product-card__name { font-size: 0.97rem; } }
+  html:has(.site-header) body .product-card .product-card__name { font-size: 0.93rem; } }
 @media (min-width: 1000px) and (max-width: 1024px) {
   html body .product-card .product-card__name-row { margin-bottom: 3.5px !important; } }
 @media (max-width: 999px) {
@@ -18647,3 +18647,13 @@ html:has(.site-header) .product-card .product-card__brand { background: rgb(222,
 /* Order success window: the check pops in (its animation was missing, so the
    check stayed invisible in the badge). */
 @keyframes oc-check-pop { to { opacity: 1; transform: scale(1); } }
+
+/* Product cards (same adjustment as MN2): titles a touch smaller (the four
+   per-device sizes above taken down ~5%) and slightly lighter (650); a little
+   less space under the swatch / size line (desktop 5.5 -> 3.5px, phones +
+   tablets 7.1 -> 5px); a hair more above the title (3 -> 4.5px). */
+html:has(.site-header) body .product-card .product-card__name { font-weight: 650 !important; }
+html:has(.site-header) body .product-card .product-card__info { padding-bottom: 5px !important; padding-top: 4.5px !important; }
+@media (min-width: 1025px) {
+  html:has(.site-header) body .product-card .product-card__info { padding-bottom: 3.5px !important; }
+}
