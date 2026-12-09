@@ -18009,7 +18009,7 @@ html body .login-modal__video-toggle:hover { background: rgba(0, 0, 0, 0.55); }
   html:has(.site-header) .product-card .product-card__sizes-line,
   html:has(.site-header) .product-card .product-card__gender { font-size: 0.86rem; letter-spacing: -0.25px; } }
 @media (min-width: 1025px) {
-  html:has(.site-header) .product-card .product-card__color-name { font-size: 0.92rem; letter-spacing: -0.25px; } }
+  html:has(.site-header) .product-card .product-card__color-name { font-size: 0.86rem; letter-spacing: -0.25px; } }
 @media (min-width: 1025px) {
   html:has(.site-header) .product-card .product-card__name-row.product-card__name-row--wide { margin-left: -2.5px; margin-right: -2.5px; } }
 @media (min-width: 1025px) {
@@ -18072,7 +18072,7 @@ html:has(.site-header) .product-card .product-card__info { padding-top: 3px; }
 @media (max-width: 400px) {
   html body .product-card .product-card__colors { gap: 2.5px !important; column-gap: 2.5px !important; } }
 @media (max-width: 400px) {
-  html body .product-card .product-card__color-dot { width: 12px !important; height: 12px !important; } }
+  html body .product-card .product-card__color-dot { width: 11px !important; height: 11px !important; } }
 @media (max-width: 400px) {
   html body .product-card .product-card__color-size-row .product-card__gender { font-size: 0.66rem; } }
 @media (min-width: 1025px) {
@@ -18656,4 +18656,14 @@ html:has(.site-header) body .product-card .product-card__name { font-weight: 650
 html:has(.site-header) body .product-card .product-card__info { padding-bottom: 5px !important; padding-top: 4.5px !important; }
 @media (min-width: 1025px) {
   html:has(.site-header) body .product-card .product-card__info { padding-bottom: 3.5px !important; }
+}
+
+/* Product cards (same adjustment as Wills): colour swatches very slightly
+   smaller (18 -> 16.5px on desktop / tablets; scaled the same on phones). The
+   colour name shown on swatch hover is sized to match the size line above. */
+@media (min-width: 1025px) {
+  html:has(.site-header) body .product-card .product-card__colors .product-card__color-dot { width: 16.5px !important; height: 16.5px !important; min-width: 0 !important; min-height: 0 !important; }
+}
+@media (min-width: 401px) and (max-width: 1024px) {
+  html:has(.site-header) body .product-card .product-card__colors .product-card__color-dot { width: clamp(13px, 4.1vw, 16.5px) !important; height: clamp(13px, 4.1vw, 16.5px) !important; min-width: 0 !important; min-height: 0 !important; }
 }
